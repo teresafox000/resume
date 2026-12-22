@@ -28,7 +28,7 @@ function bindEditor(){document.querySelectorAll('[data-field]').forEach(el=>el.a
 function addSection(){const title=prompt('请输入新板块标题');if(!title?.trim())return;const id='custom-'+Date.now();data.customSections[id]={title:title.trim(),items:['点击此处编辑内容']};data.sectionOrder.push(id);document.querySelector('.resume-wrap').innerHTML=renderResume();bindEditor();toast('已新增板块')}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 function saveFromEditor(){saveData();toast('已保存，公开版本已更新');}
-function copyPublicLink(){saveData();const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(data))));const url=location.href.split('?')[0]+'?view=public#'+encoded;navigator.clipboard?.writeText(url);toast('公开链接已复制');}
+function copyPublicLink(){saveData();const shareData={...data,photo:''};const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(shareData))));const url=location.href.split('?')[0]+'?view=public#'+encoded;navigator.clipboard?.writeText(url);toast('公开链接已复制，照片暂不包含在链接中');}
 function printResume(){window.print()}
 function lockEditor(){sessionStorage.removeItem(AUTH_KEY); location.href=location.pathname+'?view=public'}
 function openEditor(){if(sessionStorage.getItem(AUTH_KEY)==='1'){location.href=location.pathname;return}document.body.insertAdjacentHTML('beforeend',`<div class="modal-backdrop" id="auth"><div class="modal"><h2>进入编辑模式</h2><p>请输入编辑密码。首次使用可直接设置一个密码。</p><input id="pass" type="password" placeholder="编辑密码" autofocus><div class="modal-actions"><button class="button secondary" onclick="document.getElementById('auth').remove()">取消</button><button class="button accent" onclick="unlock()">进入编辑</button></div></div></div>`)}
