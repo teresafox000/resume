@@ -4,3 +4,38 @@
 @media print{body{background:#fff}.topbar,.side,.public-note{display:none!important}.workspace,.public .workspace{padding:0;display:block}.resume{box-shadow:none;width:100%;padding:20px;min-height:0}.resume-wrap{display:block}}
 
 .edit-mode [contenteditable="true"]:empty::before{content:attr(data-placeholder);color:#a8afb9;font-weight:400;pointer-events:none}.edit-mode li span[contenteditable="true"]{display:inline-block;min-width:220px;min-height:1.5em}.edit-mode .summary[contenteditable="true"]{min-height:2em}
+.resume-notice {
+  width: min(420px, calc(100% - 32px));
+  margin: clamp(32px, 10vh, 100px) auto;
+  padding: 24px;
+}
+
+.resume-notice h1 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.resume-notice p,
+.side .publish-status {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.resume-notice p:empty,
+.side .publish-status:empty {
+  margin: 0;
+}
+
+.resume-notice a.button {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: .6;
+  transform: none;
+}
